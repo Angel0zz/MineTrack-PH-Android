@@ -190,6 +190,8 @@ declare global {
       start(host: string): boolean
       stop(): void
       document(kind: string, data: string): void
+      printerSettings?: () => void
+      printTicket?: (html: string, text: string, width: number) => void
       printSlip(html: string, width: number): void
     }
     fromPhone: (kind: string, value: string) => void

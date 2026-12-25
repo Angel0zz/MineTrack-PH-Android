@@ -184,6 +184,11 @@ function Preferences({
         </div>
         {active && <small>End LIVE before changing your key.</small>}
       </section>
+      <button onClick={() => window.Phone.printerSettings?.()}>Printer Settings</button>
+      <p>
+        Choose Android print service or connect an MXW01 BLE mini printer. Paper width and comment
+        options below apply to claim tickets. MXW01 uses fixed 384-dot width.
+      </p>
       {feedback}
       <form
         onSubmit={async (e) => {

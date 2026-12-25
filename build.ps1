@@ -36,9 +36,11 @@ Copy-Item -Path 'licenses\*.txt' -Destination 'build\assets\licenses' -Force
 & "$java\javac.exe" --release 8 -encoding UTF-8 -cp ($platform+';'+($libs -join ';')) -d build\classes (Get-ChildItem native\*.java).FullName
 Confirm-BuildStep
 New-Item -ItemType Directory -Force -Path build\test | Out-Null
-& "$java\javac.exe" --release 8 -encoding UTF-8 -cp ('build\classes;'+($libs -join ';')) -d build\test test\SocketCheck.java
+& "$java\javac.exe" --release 8 -encoding UTF-8 -cp ('build\classes;'+($libs -join ';')) -d build\test test\SocketCheck.java test\PrinterCheck.java
 Confirm-BuildStep
 & "$java\java.exe" -cp ('build\test;build\classes;'+($libs -join ';')) ph.minetrack.mobile.SocketCheck
+Confirm-BuildStep
+& "$java\java.exe" -cp ('build\test;build\classes;'+($libs -join ';')) ph.minetrack.mobile.PrinterCheck
 Confirm-BuildStep
 & "$java\jar.exe" cf build\native.jar -C build\classes .
 Confirm-BuildStep

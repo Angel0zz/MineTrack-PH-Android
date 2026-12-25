@@ -1,4 +1,7 @@
 import {
+  buyerLabel,
+  php,
+  stamp,
   blank,
   snapshot,
   day,
@@ -295,7 +298,17 @@ export class Workspace {
       return { state: this.state }
     }
     if (r.op === 'print') {
-      this.phone.printSlip(receipt({ ...p, sale: previous! }, state.settings, r.width), Number(r.width))
+      const html = receipt({ ...p, sale: previous! }, state.settings, r.width)
+      const text = [
+        state.settings.shop,
+        stamp(p.at),
+        buyerLabel(p),
+        'Item ' + previous!.item,
+        php(previous!.cents),
+        ...(state.settings.comment ? [p.comment] : []),
+      ].join('\n')
+      if (this.phone.printTicket) this.phone.printTicket(html, text, Number(r.width))
+      else this.phone.printSlip(html, Number(r.width))
       return {}
     }
     if (r.op === 'discard') p.discarded = true

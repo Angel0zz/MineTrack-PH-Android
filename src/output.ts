@@ -45,8 +45,8 @@ export function receipt(p: Recorded, settings: Settings, width: Settings['width'
     '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'">' +
     '<style>@page{margin:0}*{box-sizing:border-box}body{width:' +
     width +
-    'mm;margin:0;padding:3mm;font:12px/1.4 monospace;color:#000;overflow-wrap:anywhere}' +
-    'h1,h2,footer{text-align:center;font-size:15px}p{white-space:pre-wrap;margin:5px 0}footer{font-size:10px}hr{border:0;border-top:1px dashed}</style></head>' +
+    'mm;margin:0;padding:2mm 3mm 1mm;font:12px/1.4 monospace;color:#000;overflow-wrap:anywhere}' +
+    'h1,h2,footer{text-align:center;font-size:15px}h1,h2{margin:6px 0}p{white-space:pre-wrap;margin:5px 0}footer{font-size:10px}hr{border:0;border-top:1px dashed}</style></head>' +
     '<body><h1>' +
     html(settings.shop) +
     '</h1><p>' +

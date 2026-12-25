@@ -15,9 +15,15 @@ This is a preview for Android 9 and later. Installation on physical devices, rea
 
 The mobile app works independently of Windows. The first install starts empty. Android saves records in private SQLite storage. There is no cross-device sync. Reinstalling after uninstall or clearing app data can erase local records. Back up first. For an in-place update, keep the same app ID and signing identity and increase the version code.
 
-**Printing** uses Android’s system print dialog. Use a compatible print service or Save as PDF. Select 58 mm or 80 mm in Settings. Physical margins depend on the printer. The app does not pair directly to Bluetooth printers. Cancelling printing leaves the sale saved.
+**Printing** uses Android’s system print dialog. Use a compatible print service or Save as PDF. Select 58 mm or 80 mm in Settings. Physical margins depend on the printer. Printer Settings also supports direct BLE connections to MXW01 mini printers. Other mini-printer protocols and Classic Bluetooth/SPP are unsupported. Cancelling printing leaves the sale saved.
 
 **Backups** are plaintext Android JSON files up to 16 MB. They contain customer data, transaction history, discarded pins and settings. Store them privately. Restore replaces the local workspace after confirmation. Windows backups use a different format. Reset does not remove the separately saved key. Remove the key under Settings before passing on the device.
+
+## Printer Settings in local version 1.1
+
+Open **Settings → Printer Settings**. For standard printers choose Android print service / PDF, then choose the physical printer in the print dialog. For MXW01, request Bluetooth permission, discover, select and connect the printer. Use Test print before a claim ticket. Use the app Settings for system paper width and comment inclusion. MXW01 width is fixed at 384 dots. Feed uses 60 blank raster lines.
+
+This local build has not been published. The download link above still points to version 1.0. Read [the shared integration notes](../PRINTER-SETTINGS.md) for tests and physical checks.
 
 ## LIVE capture
 

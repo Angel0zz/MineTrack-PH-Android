@@ -96,7 +96,14 @@ try {
   assert.ok((await page.evaluate(() => window.slip)).includes('0023'))
   await click('Export CSV')
   assert.match(await page.evaluate(() => window.csv), /200.00/)
+  await page.evaluate(() => {
+    window.Phone.printerSettings = () => {
+      window.printerOpened = true
+    }
+  })
   await click('Settings')
+  await click('Printer Settings')
+  assert.ok(await page.evaluate(() => window.printerOpened))
   await click('Back up')
   await click('Add Euler key')
   await page.getByText('Replace key').waitFor()

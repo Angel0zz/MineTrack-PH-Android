@@ -23,6 +23,9 @@ import org.json.JSONObject;
 public final class MainActivity extends Activity {
     private static final String ORIGIN = "https://minetrack.invalid/";
     private WebView page, slip;
+    private PrinterManager printers;
+    private android.print.PrintJob printJob;
+    private boolean preparingPrint;
     private Vault vault;
     private Workspace store;
     private volatile LiveSocket socket;
@@ -33,6 +36,7 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         vault = new Vault(this);
+        printers = new PrinterManager(this,text->event("notice",text));
         try { store = new Workspace(this); }
         catch (Exception e) {
             new AlertDialog.Builder(this).setMessage("Cannot open local records. Check available storage.")
@@ -141,6 +145,13 @@ public final class MainActivity extends Activity {
         @JavascriptInterface public void document(String kind, String text) {
             runOnUiThread(()->choose(kind,text));
         }
+        @JavascriptInterface public void printerSettings() {
+            runOnUiThread(()->printers.settings(()->{},()->print("<html><body>MineTrack PH<br>CLAIM TICKET TEST<br>Item 0023<br>PHP 149.50</body></html>",58)));
+        }
+        @JavascriptInterface public void printTicket(String html,String text,int mm) {
+            if(printers.ble())printers.printText(text);
+            else runOnUiThread(()->print(html,mm==80?80:58));
+        }
         @JavascriptInterface public void printSlip(String html,int mm) {
             runOnUiThread(()->print(html,mm==80?80:58));
         }
@@ -192,22 +203,33 @@ public final class MainActivity extends Activity {
     }
     private void print(String html,int width) {
         if(dead) return;
+        if(preparingPrint || (printJob!=null&&!printJob.isCompleted()&&!printJob.isCancelled()&&!printJob.isFailed())){
+            event("notice","Print dialog or job already active. No duplicate sent.");return;
+        }
+        preparingPrint=true;
         if(slip!=null) slip.destroy();
         WebView view=slip=new WebView(this);
+        view.getSettings().setJavaScriptEnabled(true);
+        view.layout(0,0,Math.round(width*96/25.4f),100);
         view.getSettings().setBlockNetworkLoads(true);
         view.getSettings().setAllowFileAccess(false);
         view.getSettings().setAllowContentAccess(false);
         view.setWebViewClient(new WebViewClient(){
             @Override public void onPageFinished(WebView web,String url) {
                 if(dead || web!=slip)return;
+                web.evaluateJavascript("Math.ceil(document.body.getBoundingClientRect().height)",height->{
                 try{
+                    double cssHeight=Double.parseDouble(height);
+                    int heightMils=TicketLayout.heightMils(cssHeight);
                     PrintManager manager=(PrintManager)getSystemService(PRINT_SERVICE);
-                    PrintAttributes.MediaSize size=new PrintAttributes.MediaSize("slip"+width,width+" mm",Math.round(width*1000/25.4f),8000);
+                    PrintAttributes.MediaSize size=new PrintAttributes.MediaSize("slip"+width,width+" mm",Math.round(width*1000/25.4f),heightMils);
                     PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(size)
                         .setMinMargins(PrintAttributes.Margins.NO_MARGINS).build();
-                    if(manager.print("MineTrack slip",web.createPrintDocumentAdapter("MineTrack slip"),attrs)==null)
+                    printJob=manager.print("MineTrack slip",web.createPrintDocumentAdapter("MineTrack slip"),attrs);
+                    if(printJob==null)
                         throw new IllegalStateException();
-                }catch(Exception e){event("notice","Printing unavailable. The sale is saved.");}
+                }catch(Exception e){event("notice","Printing unavailable. The sale is saved.");}finally{preparingPrint=false;}
+                });
             }
         });
         view.loadDataWithBaseURL(null,html,"text/html","UTF-8",null);
@@ -220,6 +242,7 @@ public final class MainActivity extends Activity {
     }
     @Override protected void onDestroy() {
         dead=true;
+        if(printers!=null)printers.close();
         disconnect();
         files.shutdownNow();
         if(page!=null){page.removeJavascriptInterface("Phone");page.destroy();}

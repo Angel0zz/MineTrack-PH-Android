@@ -1,6 +1,6 @@
 {
   "name": "minetrack-android",
-  "version": "1.0.0-preview",
+  "version": "1.1.1-preview",
   "private": true,
   "license": "MIT",
   "type": "module",
