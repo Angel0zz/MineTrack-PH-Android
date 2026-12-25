@@ -19,3 +19,6 @@ local.properties
 *.csv
 *.pfx
 *.properties
+
+# Include the installable Android APK in source commits.
+!MineTrack-PH.apk
