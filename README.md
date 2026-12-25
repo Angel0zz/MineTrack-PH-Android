@@ -2,7 +2,7 @@
 
 A free, open-source sales tracker for Android phones and tablets. Record sales offline or use your own Euler key to queue pinned comments during a LIVE broadcast. Your records stay on your device unless you export or back them up.
 
-**[Download MineTrack-PH.apk](https://github.com/Angel0zz/MineTrack-PH-Android/releases/download/v1.0.0-preview/MineTrack-PH.apk)** · [Release notes](https://github.com/Angel0zz/MineTrack-PH-Android/releases/tag/v1.0.0-preview) · [MIT license](LICENSE)
+**[Download MineTrack-PH.apk](https://github.com/Angel0zz/MineTrack-PH-Android/releases/download/v1.1.1-preview/MineTrack-PH.apk)** · [Release notes](https://github.com/Angel0zz/MineTrack-PH-Android/releases/tag/v1.1.1-preview) · [MIT license](LICENSE)
 
 This is a preview for Android 9 and later. Installation on physical devices, real LIVE pin delivery and printing still need testing. You can try **Manual input** without a key.
 
@@ -23,7 +23,7 @@ The mobile app works independently of Windows. The first install starts empty. A
 
 Open **Settings → Printer Settings**. For standard printers choose Android print service / PDF, then choose the physical printer in the print dialog. For MXW01, request Bluetooth permission, discover, select and connect the printer. Use Test print before a claim ticket. Use the app Settings for system paper width and comment inclusion. MXW01 width is fixed at 384 dots. Feed uses 60 blank raster lines.
 
-This local build has not been published. The download link above still points to version 1.0. Read [the shared integration notes](../PRINTER-SETTINGS.md) for tests and physical checks.
+The 1.1.1 preview includes Printer Settings and compact receipt heights. Read [the shared integration notes](../PRINTER-SETTINGS.md) for tests and physical checks.
 
 ## LIVE capture
 
@@ -56,3 +56,8 @@ The build downloads pinned Java dependencies from Maven Central if absent, verif
 The local build passed strict TypeScript checks, formatting, six workflow tests, an offline Java WebSocket handshake test, and browser checks at widths of 320, 390, 600, 800 and 1280 pixels. Browser checks used synthetic records and a simulated Android bridge. The APK signature and alignment were checked. Device installation, real SQLite restart and key storage, physical printing and actual pin delivery are still unverified.
 
 Source for the Android version is in `native`, `src`, `res`, `test` and the project root. Third-party notices are in `licenses`. The Android source is available under the [MIT license](LICENSE). No build outputs, signing files or user data are needed in a public source tree.
+## Separate 48-hour trial
+
+[Download the trial APK](https://github.com/Angel0zz/MineTrack-PH-Android/releases/download/v1.0.0-trial/MineTrack-PH-Trial.apk) · [Trial source](https://github.com/Angel0zz/MineTrack-PH-Android/tree/trial)
+
+The trial starts on first opening. After 48 hours it stops LIVE capture and new sales. Viewing, CSV export and backups stay available. It uses separate storage and can be installed beside the full app. This local trial can reset when app data is cleared or the app is reinstalled. Neither APK requires a separate server. Keep your own Euler credentials private.
